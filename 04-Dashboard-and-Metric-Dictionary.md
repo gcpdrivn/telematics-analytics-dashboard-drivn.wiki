@@ -36,12 +36,29 @@ To provide ground-truth operational intelligence, Drivn enforces three foundatio
 └────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 2.1 The Active Operating Day Filter ($\mathbf{1}(d_{i,t} > 0)$)
+### 2.1 The Active Operating Day Filter: 1(Distance > 0)
+
 * **Definition**: A vehicle $i$ is defined as **Active** on calendar date $t$ if and only if its recorded distance is strictly greater than zero:
-  $$\mathbf{1}(d_{i,t} > 0) = \begin{cases} 1 & \text{if } d_{i,t} > 0 \\ 0 & \text{if } d_{i,t} = 0 \text{ or missing} \end{cases}$$
+
+$$
+\mathbf{1}(d_{i,t} > 0) = 
+\begin{cases} 
+1, & \text{if } d_{i,t} > 0 \\ 
+0, & \text{if } d_{i,t} = 0 \text{ or missing} 
+\end{cases}
+$$
+
+* **Active Operating Days Calculation ($A_i$)**:
+  The total count of active days for vehicle $i$ across observation tenure $T_i$:
+
+$$
+A_i = \sum_{t=1}^{T_i} \mathbf{1}(d_{i,t} > 0)
+$$
+
 * **Physical Rationale**: If an electric intercity bus drives 600 km/day for 20 days and spends 10 days in scheduled depot servicing, its simple calendar-day average is 400 km/day. However, **its battery and powertrain never experienced a 400 km day**—they experienced 600 km duty cycles. Diluting active shift miles over idle days masks true thermal and mechanical load.
 
-### 2.2 Fleet Tenure Resolution ($T_i$)
+### 2.2 Fleet Tenure Resolution (T_i)
+
 Fleet tenure represents the number of days a vehicle was commercially commissioned and available for dispatch:
 
 * **Bus Fleet Tenure ($T_{\text{bus}}$)**:
@@ -50,35 +67,61 @@ Fleet tenure represents the number of days a vehicle was commercially commission
 * **Truck Fleet Tenure ($T_{\text{truck}}$)**:
   * Heavy-duty truck fleets (BillionE, AVG Logistics, SwitchLabs) are expanding fleets where vehicles onboard at different times.
   * Tenure is dynamic, measured from the vehicle's hardware installation date (`device_installation_date`) or its first recorded telemetry reading:
-    $$T_{i,\text{truck}} = \max\left(1, (\text{Date}_{\text{end}} - \text{Date}_{\text{onboarded}} + 1)\right)$$
+
+$$
+T_{i,\text{truck}} = \max\left(1, \; \text{Date}_{\text{end}} - \text{Date}_{\text{onboarded}} + 1\right)
+$$
+
   * This prevents newly onboarded trucks from artificially deflating overall fleet utilization rates.
 
 ### 2.3 Utilization Rate vs. Operational Availability
 
-$$\text{Utilization Rate } (U_i) = \left( \frac{A_i}{T_i} \right) \times 100\%$$
+* **Individual Vehicle Utilization ($U_i$)**:
 
-* **Fleet-Wide Aggregate Utilization**:
-  $$U_{\text{fleet}} = \left( \frac{\sum_{i=1}^N A_i}{\sum_{i=1}^N T_i} \right) \times 100\%$$
-* **Operational Availability (Timeline)**:
+$$
+U_i = \left( \frac{A_i}{T_i} \right) \times 100\%
+$$
+
+* **Fleet-Wide Aggregate Utilization ($U_{\text{fleet}}$)**:
+
+$$
+U_{\text{fleet}} = \left( \frac{\sum_{i=1}^N A_i}{\sum_{i=1}^N T_i} \right) \times 100\%
+$$
+
+* **Operational Availability Timeline ($\text{Availability}_t$)**:
   The proportion of the commissioned fleet operating on calendar date $t$:
-  $$\text{Availability}_t = \left( \frac{\sum_{i=1}^{N_t} \mathbf{1}(d_{i,t} > 0)}{N_t} \right) \times 100\%$$
+
+$$
+\text{Availability}_t = \left( \frac{\sum_{i=1}^{N_t} \mathbf{1}(d_{i,t} > 0)}{N_t} \right) \times 100\%
+$$
+
   where $N_t$ is the number of vehicles eligible and in service on date $t$.
 
-### 2.4 Active-Day Volatility & Relative Dispersion ($CV\%$)
+### 2.4 Active-Day Volatility & Relative Dispersion (CV %)
+
 Measures the operational consistency of a vehicle's daily driving schedule. Evaluated strictly over active operating days using **Bessel's correction ($ddof=1$)**:
 
 1. **Active Sample Variance ($s_i^2$)**:
-   $$s_i^2 = \frac{1}{A_i - 1} \sum_{t \in \text{Active}} (d_{i,t} - \bar{d}_i)^2$$
+
+$$
+s_i^2 = \frac{1}{A_i - 1} \sum_{t \in \text{Active}} (d_{i,t} - \bar{d}_i)^2
+$$
+
 2. **Coefficient of Variation ($CV_i$)**:
-   $$CV_i = \left( \frac{s_i}{\bar{d}_i} \right) \times 100\%$$
+
+$$
+CV_i = \left( \frac{s_i}{\bar{d}_i} \right) \times 100\%
+$$
+
 * **Operational Interpretation**:
   * **$CV < 15\%$ (Predictable Corridor)**: Vehicles running fixed, scheduled routes (e.g. FreshBus operating fixed Guntur–Hyderabad timetables).
   * **$CV > 30\%$ (Volatile Hauling)**: Vehicles running on-demand freight shifts with high daily distance variation (e.g. cement or steel haulage trucks).
 
-### 2.5 Battery Energy Benchmark ($\text{km} / \% \Delta \text{SoC}$)
-* **Metric**: Kilometers delivered per 1% consumption of battery State of Charge.
+### 2.5 Battery Energy Benchmark (km / % SoC)
+
+* **Metric**: Kilometers delivered per 1% consumption of battery State of Charge ($\text{km} / \%\Delta\text{SoC}$).
 * **Sensor Calibration Filter**:
-  A standard commercial EV delivers between $2.5\text{ to } 6.5\text{ km} / \% \Delta \text{SoC}$. Telematics readings $\ge 10.0\text{ km} / \% \text{SoC}$ indicate BMS calibration faults or unrecorded mid-shift opportunity charging and are **strictly set to NULL**.
+  A standard commercial EV delivers between 2.5 to 6.5 $\text{km} / \%\Delta\text{SoC}$. Telematics readings $\ge 10.0$ indicate BMS calibration faults or unrecorded mid-shift opportunity charging and are **strictly set to NULL**.
 
 ---
 
@@ -86,11 +129,11 @@ Measures the operational consistency of a vehicle's daily driving schedule. Eval
 
 | Metric Name | Display Name | Unit | Formula / Calculation | Business Definition & Usage |
 |:---|:---|:---|:---|:---|
-| **Fleet Distance / Day** | `Avg Daily Fleet Km` | `km/day` | $\frac{\sum_{i,t} d_{i,t}}{\text{Observation Days}}$ | Total kilometers generated by the fleet per calendar day. Used for fleet energy billing. |
-| **Vehicle Average Distance** | `Avg Km / Active Day` | `km/day` | $\frac{\sum_{t} d_{i,t}}{A_i}$ | True average kilometers driven when the vehicle is running. Used for maintenance intervals. |
-| **Active Operating Hours** | `Avg Hours / Day` | `hrs/day` | $\frac{\sum_{t} h_{i,t}}{A_i}$ | Average ignition-ON driving duration per active shift. Used for driver crew compliance. |
-| **Fleet Availability** | `Availability %` | `%` | $\frac{\text{Active Fleet on Day } t}{\text{Eligible Fleet on Day } t}$ | Share of available assets generating revenue on a given day. |
-| **Fleet Utilization** | `Utilization %` | `%` | $\frac{\sum A_i}{\sum T_i} \times 100$ | Cumulative active days expressed as a percentage of total commissioned tenure. |
+| **Fleet Distance / Day** | `Avg Daily Fleet Km` | `km/day` | $(\sum_{i,t} d_{i,t}) / \text{Observation Days}$ | Total kilometers generated by the fleet per calendar day. Used for fleet energy billing. |
+| **Vehicle Average Distance** | `Avg Km / Active Day` | `km/day` | $(\sum_{t} d_{i,t}) / A_i$ | True average kilometers driven when the vehicle is running. Used for maintenance intervals. |
+| **Active Operating Hours** | `Avg Hours / Day` | `hrs/day` | $(\sum_{t} h_{i,t}) / A_i$ | Average ignition-ON driving duration per active shift. Used for driver crew compliance. |
+| **Fleet Availability** | `Availability %` | `%` | $(\text{Active Fleet}_t / N_t) \times 100$ | Share of available assets generating revenue on a given day. |
+| **Fleet Utilization** | `Utilization %` | `%` | $(\sum A_i / \sum T_i) \times 100$ | Cumulative active days expressed as a percentage of total commissioned tenure. |
 | **Below-80% Alert** | `Below 80% Utilization` | Count | Count of assets where $U_i < 80\%$ | Identifies underperforming assets suffering from chronic depot maintenance downtime. |
 | **Distance Compartment** | `200 km Bands` | Count | $\sum \mathbf{1}(d_{i,t} \in \text{Band}_k)$ | Daily vehicle count segmented into mileage bins (0, 1–200, 201–400, 401–600, 600+ km). |
 | **Battery SoH** | `State of Health` | `%` | BMS reported battery health | Percentage of original battery capacity remaining before warranty replacement thresholds. |

@@ -145,7 +145,7 @@ The lifecycle of data through the platform spans seven deterministic stages:
 ### Stage 2: Hardware Deduplication & Cleansing
 Commercial fleets often have auxiliary hardware installed alongside primary telematics devices:
 1. **DashCam Exclusion**: Auxiliary dashcam units transmit duplicate records appending `-CAM` or `CAM` to the registration number. The pipeline identifies whether a non-CAM record exists for that same base license plate and date. If present, the CAM record is discarded. If the CAM device is the only unit that reported, its records are preserved.
-2. **Plate Normalization**: Strips spaces, hyphens, and hardware suffixes to generate the canonical `base_license_plate` (e.g. `MH02GS4332-CAM` $\rightarrow$ `MH02GS4332`).
+2. **Plate Normalization**: Strips spaces, hyphens, and hardware suffixes to generate the canonical `base_license_plate` (e.g. `MH02GS4332-CAM` → `MH02GS4332`).
 3. **Vehicle Classification Clubbing**: Normalizes inconsistent vendor asset classes (e.g. mapping `Heavy Puller` directly into `Truck`).
 
 ### Stage 3: Daily Odometer Resolution (Cloud Run Job: `drivn-resolve-odometer`)
@@ -181,9 +181,9 @@ Commercial fleets often have auxiliary hardware installed alongside primary tele
 * **Calculation Rules**:
   * Billable KM represents trusted odometer days (`RAW_VALID`, `INTERPOLATED`, `MANUAL_OVERRIDE`).
   * Silent-device travel is billed only if the multi-day average is under 1,500 km/day.
-  * $\text{Excess KM} = \max(0, \text{Billable KM} - \text{Contractual Allowance})$.
-  * $\text{Excess Cost (INR)} = \text{Excess KM} \times \text{Contractual Excess Rate}$.
-* **Audit Flags**: A month is flagged as `needs_review` if $<90\%$ of in-service days possess trusted readings or if cumulative odometer kilometers diverge from GPS distance by $>15\%$.
+  * **Excess KM**: $\text{Excess KM} = \max\left(0, \; \text{Billable KM} - \text{Contractual Allowance}\right)$.
+  * **Excess Cost**: $\text{Excess Cost (INR)} = \text{Excess KM} \times \text{Contractual Excess Rate}$.
+* **Audit Flags**: A month is flagged as `needs_review` if less than **90%** of in-service days possess trusted readings or if cumulative odometer kilometers diverge from GPS distance by more than **15%**.
 
 ### Stage 7: In-Memory Backend Serving & Cache Hydration
 * **Mechanism**: When a request reaches FastAPI, `backend/data_loader.py` checks its in-memory TTL cache (default 300 seconds).

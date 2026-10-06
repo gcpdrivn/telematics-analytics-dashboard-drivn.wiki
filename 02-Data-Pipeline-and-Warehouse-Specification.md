@@ -302,7 +302,10 @@ CUSTOMER_TAGS = {
 
 ### 6.2 Precedence Hierarchy
 When populating metadata (`oem`, `vehicle_type`, `vehicle_model`, `device_installation_date`), values resolve in strict order:
-$$\text{Manual Master Sheet } (\texttt{dim\_vehicle\_master.xlsx}) > \text{Existing BigQuery Value} > \text{Derived Value}$$
+
+> **Resolution Priority:**  
+> **1. Manual Master Sheet** (`dim_vehicle_master.xlsx`) → **2. Existing BigQuery Value** → **3. Derived Telemetry Value**
+
 A filled-in value is **never replaced by a blank or a guess**.
 
 ### 6.3 Safe Execution Workflow
@@ -326,11 +329,17 @@ Loaded from `data/raw/Excess KM & Battery Replacement.xlsx`:
 ### 7.2 BigQuery View: `excess_km_monthly`
 Computes monthly billable mileage per vehicle for completed calendar months:
 
-$$\text{Billable KM} = \sum \text{Odometer KM (Trusted Days)} + \sum \text{Gap KM (Trusted Silent Gaps)}$$
+$$
+\text{Billable KM} = \sum \text{Odometer KM (Trusted Days)} + \sum \text{Gap KM (Trusted Silent Gaps)}
+$$
 
-$$\text{Excess KM} = \max(0, \text{Billable KM} - \text{monthly\_available\_km})$$
+$$
+\text{Excess KM} = \max\left(0, \; \text{Billable KM} - \text{Contractual Monthly Allowance}\right)
+$$
 
-$$\text{Excess Cost (INR)} = \text{Excess KM} \times \text{excess\_km\_rate}$$
+$$
+\text{Excess Cost (INR)} = \text{Excess KM} \times \text{Excess Rate (INR/km)}
+$$
 
 ### 7.3 Financial Audit Flags (`needs_review`)
 A vehicle's monthly bill is automatically flagged with `needs_review = TRUE` in two scenarios:
