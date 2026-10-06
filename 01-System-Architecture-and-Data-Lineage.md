@@ -260,4 +260,4 @@ The system behavior is controlled dynamically via environment variables configur
 This document established the macro architecture, cloud topology, security boundaries, and seven-stage data lineage of the Drivn telematics platform.
 
 To inspect the deep-dive implementation of schemas, deduplication code, odometer reconciliation algorithms, and billing rules, continue to:
-👉 **[Document 02: Data Pipeline & Warehouse Specification](02-Data-Pipeline-and-Warehouse-Specification.md)**
+👉 **[Document 02: Data Pipeline & Warehouse Specification](02-Data-Pipeline-and-Warehouse-Specification)**

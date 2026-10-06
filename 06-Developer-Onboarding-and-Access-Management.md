@@ -167,9 +167,9 @@ Before the departing engineer's final day, complete this verification checklist 
 
 All technical aspects of the platform are now comprehensively documented across the six core handover documents:
 
-1. [**01. System Architecture & Data Lineage Overview**](01-System-Architecture-and-Data-Lineage.md): The macro cloud topology, data stages, and warehouse catalog.
-2. [**02. Data Pipeline & Warehouse Specification**](02-Data-Pipeline-and-Warehouse-Specification.md): BigQuery schemas, ETL pipelines, odometer resolution algorithms, and billing rules.
-3. [**03. Backend Service & API Technical Reference**](03-Backend-Service-and-API-Technical-Reference.md): FastAPI architecture, in-process caching, and complete REST API contracts.
-4. [**04. Dashboard & Metric Dictionary**](04-Dashboard-and-Metric-Dictionary.md): Mathematical formulations, active-day normalization, and React UI components.
-5. [**05. Operational Runbook & Disaster Recovery**](05-Operational-Runbook-and-Disaster-Recovery.md): Deployments, monitoring routines, and disaster recovery procedures.
-6. [**06. Developer Onboarding & Access Management**](06-Developer-Onboarding-and-Access-Management.md): Credentials, local setup, technical debt backlog, and handover sign-off.
+1. [**01. System Architecture & Data Lineage Overview**](01-System-Architecture-and-Data-Lineage): The macro cloud topology, data stages, and warehouse catalog.
+2. [**02. Data Pipeline & Warehouse Specification**](02-Data-Pipeline-and-Warehouse-Specification): BigQuery schemas, ETL pipelines, odometer resolution algorithms, and billing rules.
+3. [**03. Backend Service & API Technical Reference**](03-Backend-Service-and-API-Technical-Reference): FastAPI architecture, in-process caching, and complete REST API contracts.
+4. [**04. Dashboard & Metric Dictionary**](04-Dashboard-and-Metric-Dictionary): Mathematical formulations, active-day normalization, and React UI components.
+5. [**05. Operational Runbook & Disaster Recovery**](05-Operational-Runbook-and-Disaster-Recovery): Deployments, monitoring routines, and disaster recovery procedures.
+6. [**06. Developer Onboarding & Access Management**](06-Developer-Onboarding-and-Access-Management): Credentials, local setup, technical debt backlog, and handover sign-off.

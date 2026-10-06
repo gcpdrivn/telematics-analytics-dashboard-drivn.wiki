@@ -258,4 +258,4 @@ gcloud run services update-traffic drivn-backend \
 This runbook detailed routine maintenance, deployment workflows, daily monitoring, disaster recovery, and troubleshooting procedures.
 
 To complete the handover with credential provisioning, account transfers, and developer onboarding, continue to:  
-👉 **[Document 06: Developer Onboarding & Access Management](06-Developer-Onboarding-and-Access-Management.md)**
+👉 **[Document 06: Developer Onboarding & Access Management](06-Developer-Onboarding-and-Access-Management)**

@@ -359,4 +359,4 @@ uv run uvicorn backend.main:app --reload --port 8000
 This document established the FastAPI backend architecture, caching mechanisms, runtime toggles, and exhaustive REST API endpoint contracts.
 
 To inspect how mathematical metrics (utilization %, active days, volatility CV%) and React visualizations are implemented, continue to:  
-👉 **[Document 04: Dashboard & Metric Dictionary](04-Dashboard-and-Metric-Dictionary.md)**
+👉 **[Document 04: Dashboard & Metric Dictionary](04-Dashboard-and-Metric-Dictionary)**

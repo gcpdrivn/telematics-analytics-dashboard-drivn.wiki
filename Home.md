@@ -12,13 +12,12 @@ The handover is structured into **six dedicated technical documents**:
 
 | # | Document Title | Domain / Focus | Key Topics Covered |
 |:---|:---|:---|:---|
-| **01** | [**System Architecture & Data Lineage Overview**](01-System-Architecture-and-Data-Lineage.md) | Macro Architecture | End-to-end system topology, Netlify/Cloud Run/BigQuery split, data lineage stages, security boundaries, and the table directory. |
-| **02** | [**Data Pipeline & Warehouse Specification**](02-Data-Pipeline-and-Warehouse-Specification.md) | ETL & Warehouse Layer | Fleetx API ingestion, Cloud Run Jobs (`08:30` and `09:00` IST), cleansing, odometer resolution algorithm, BigQuery schemas (`_v2`), and excess-km billing. |
-| **03** | [**Backend Service & API Technical Reference**](03-Backend-Service-and-API-Technical-Reference.md) | Application Layer | FastAPI architecture, multi-worker BigQuery thread pooling, dual in-process TTL caching, cache invalidation protocols, and complete REST API contracts. |
-| **04** | [**Dashboard & Metric Dictionary**](04-Dashboard-and-Metric-Dictionary.md) | Business Logic & UI | Mathematical formulations for all KPI metrics, active day vs tenure definitions, Bus vs Truck logic, React/Vite UI architecture, and Plotly bundle handling. |
-| **05** | [**Operational Runbook & Disaster Recovery**](05-Operational-Runbook-and-Disaster-Recovery.md) | Operations & Reliability | Daily monitoring checklist, manual pipeline commands, deployment runbooks (Netlify push vs Cloud Run deploy), backup table restoration, and troubleshooting gotchas. |
-| **06** | [**Developer Onboarding & Access Management**](06-Developer-Onboarding-and-Access-Management.md) | People & Governance | Account inventory (GCP, Fleetx, Netlify, GitHub), credential provisioning, day-1 local environment setup, technical debt backlog, and handover checklist. |
-
+| **01** | [**System Architecture & Data Lineage Overview**](01-System-Architecture-and-Data-Lineage) | Macro Architecture | End-to-end system topology, Netlify/Cloud Run/BigQuery split, data lineage stages, security boundaries, and the table directory. |
+| **02** | [**Data Pipeline & Warehouse Specification**](02-Data-Pipeline-and-Warehouse-Specification) | ETL & Warehouse Layer | Fleetx API ingestion, Cloud Run Jobs (`08:30` and `09:00` IST), cleansing, odometer resolution algorithm, BigQuery schemas (`_v2`), and excess-km billing. |
+| **03** | [**Backend Service & API Technical Reference**](03-Backend-Service-and-API-Technical-Reference) | Application Layer | FastAPI architecture, multi-worker BigQuery thread pooling, dual in-process TTL caching, cache invalidation protocols, and complete REST API contracts. |
+| **04** | [**Dashboard & Metric Dictionary**](04-Dashboard-and-Metric-Dictionary) | Business Logic & UI | Mathematical formulations for all KPI metrics, active day vs tenure definitions, Bus vs Truck logic, React/Vite UI architecture, and Plotly bundle handling. |
+| **05** | [**Operational Runbook & Disaster Recovery**](05-Operational-Runbook-and-Disaster-Recovery) | Operations & Reliability | Daily monitoring checklist, manual pipeline commands, deployment runbooks (Netlify push vs Cloud Run deploy), backup table restoration, and troubleshooting gotchas. |
+| **06** | [**Developer Onboarding & Access Management**](06-Developer-Onboarding-and-Access-Management) | People & Governance | Account inventory (GCP, Fleetx, Netlify, GitHub), credential provisioning, day-1 local environment setup, technical debt backlog, and handover checklist. |
 ---
 
 ## Platform Overview at a Glance
@@ -48,7 +47,7 @@ The handover is structured into **six dedicated technical documents**:
 
 1. **Production Table Version**: All systems (Cloud Run backend, scheduled ingestion jobs, odometer resolution, and billing) run on the **`_v2` tables** (`utilization_daily_api_v2`, `odometer_daily_resolved_v2`). 
 2. **Scheduled Ingestion**: Fully automated. Fleetx trips from the previous day are ingested at **08:30 IST**, battery State-of-Health is snapshotted at **08:30 IST**, and daily odometers are resolved at **09:00 IST**.
-3. **Deployment Separation**: Frontend updates auto-deploy via Netlify on push to `main`. Backend and scheduled job updates require manual CLI deployments via `gcloud` (documented in [Doc 05](05-Operational-Runbook-and-Disaster-Recovery.md)).
+3. **Deployment Separation**: Frontend updates auto-deploy via Netlify on push to `main`. Backend and scheduled job updates require manual CLI deployments via `gcloud` (documented in [Doc 05](05-Operational-Runbook-and-Disaster-Recovery)).
 
 ---
 
@@ -72,4 +71,4 @@ git push origin master
 
 ---
 
-*To begin reading the system documentation, proceed to [01. System Architecture & Data Lineage Overview](01-System-Architecture-and-Data-Lineage.md).*
+*To begin reading the system documentation, proceed to [01. System Architecture & Data Lineage Overview](01-System-Architecture-and-Data-Lineage).*

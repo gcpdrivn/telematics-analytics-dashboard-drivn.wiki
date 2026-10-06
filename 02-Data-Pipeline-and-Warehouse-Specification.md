@@ -407,4 +407,4 @@ uv run export-excess-km --month 2026-08
 This document specified the BigQuery schemas, ingestion mechanics, odometer reconciliation algorithms, dimension sync procedures, and excess-km billing logic.
 
 To inspect how the FastAPI backend queries, caches, and serves this data to the frontend, continue to:  
-👉 **[Document 03: Backend Service & API Technical Reference](03-Backend-Service-and-API-Technical-Reference.md)**
+👉 **[Document 03: Backend Service & API Technical Reference](03-Backend-Service-and-API-Technical-Reference)**
